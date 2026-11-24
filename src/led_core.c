@@ -519,6 +519,7 @@ PHP_METHOD(LedDevice, onboard)
     led_construct(Z_OBJ_P(return_value), desc, pin, count, order_is_null, order);
     if (EG(exception)) {
         zval_ptr_dtor(return_value);
+        ZVAL_NULL(return_value);   /* the caller frees an unused result: not the object freed here */
         RETURN_THROWS();
     }
 }

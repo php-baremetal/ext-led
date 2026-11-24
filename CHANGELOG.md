@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Fixed: a failed `Device::onboard()` (`Ws2812::onboard()`, `Sk6812::onboard()`: the strip cannot start, for example its GPIO is already used) freed the new object twice, corrupting the PHP heap (`zend_mm_heap corrupted` at a later allocation, or at the next `onboard()`).
+
 ## 1.1.0
 
 - Added: ide/ext-led.stub, the PHP declarations of the package for IDEs (conductor copies it into vendor/php-baremetal/ide-stubs/).
