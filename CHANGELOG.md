@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+- Fixed: builds with PHP 8.6, which removed `XtOffsetOf()`: the sources use C's `offsetof()` instead ("implicit declaration of function 'XtOffsetOf'" on PHP 8.6).
+
 ## 1.1.1
 
 - Fixed: a failed `Device::onboard()` (`Ws2812::onboard()`, `Sk6812::onboard()`: the strip cannot start, for example its GPIO is already used) freed the new object twice, corrupting the PHP heap (`zend_mm_heap corrupted` at a later allocation, or at the next `onboard()`).

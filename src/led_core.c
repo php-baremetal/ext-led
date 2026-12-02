@@ -344,7 +344,7 @@ void led_device_class_register(void)
     }
 
     memcpy(&led_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-    led_handlers.offset = XtOffsetOf(led_object, std);
+    led_handlers.offset = offsetof(led_object, std);
     led_handlers.free_obj = led_object_free;
     led_handlers.clone_obj = NULL;   /* a copy would not own the strip: clone throws */
 }

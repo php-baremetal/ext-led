@@ -36,7 +36,7 @@ typedef struct {
 
 static inline led_object *led_object_from(zend_object *o)
 {
-    return (led_object *)((char *)o - XtOffsetOf(led_object, std));
+    return (led_object *)((char *)o - offsetof(led_object, std));
 }
 
 /* Allocate a Device-shaped object (used by the base and every driver class). */
